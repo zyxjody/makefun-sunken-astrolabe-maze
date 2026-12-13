@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sunken Astrolabe — a shifting-ring maze</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23e3b34e' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='13' fill='%23ff7a5c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <aside id="panel">
+    <div class="eyebrow">A SHIFTING-RING MAZE</div>
+    <h1>The Sunken<br>Astrolabe</h1>
+    <p class="tagline">Chart three drowned chambers, gather the brass keys, and slip out before the rings turn.</p>
+
+    <section class="stats" aria-label="Run statistics">
+      <div class="stat big"><span class="label">TIME</span><strong id="stat-time">00:00.0</strong><small id="stat-par">par 01:30</small></div>
+      <div class="stat"><span class="label">STEPS</span><strong id="stat-steps">0</strong></div>
+      <div class="stat"><span class="label">SCORE</span><strong id="stat-score">0</strong></div>
+      <div class="stat"><span class="label">KEYS</span><strong id="stat-keys">◇ ◇ ◇</strong></div>
+      <div class="stat"><span class="label">CHAMBER</span><strong id="stat-chamber">1 / 3</strong></div>
+    </section>
+
+    <section class="mapbox">
+      <div class="maphead"><span>CARTOGRAPHER'S MAP</span><strong id="stat-map">0% charted</strong></div>
+      <canvas id="minimap" width="252" height="96"></canvas>
+      <div class="ringline"><span id="ring-label">Astrolabe rings shift in</span><strong id="stat-ring">14 steps</strong></div>
+      <div class="ringbar"><i id="ring-fill"></i></div>
+    </section>
+
+    <p id="objective" class="objective">Find 3 brass keys, then reach the glowing exit arch.</p>
+
+    <nav class="controls" aria-label="Game controls">
+      <button id="btn-hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="btn-sound" type="button">Sound on <kbd>M</kbd></button>
+    </nav>
+
+    <div class="dpad" aria-label="Touch movement">
+      <span></span><button data-dir="0,-1" type="button" aria-label="Move up">▲</button><span></span>
+      <button data-dir="-1,0" type="button" aria-label="Move left">◀</button>
+      <button data-dir="0,1" type="button" aria-label="Move down">▼</button>
+      <button data-dir="1,0" type="button" aria-label="Move right">▶</button>
+    </div>
+    <p class="keys-help">WASD / arrows to swim · click a tile to chart a course</p>
+  </aside>
+
+  <section id="board-wrap">
+    <canvas id="board" width="932" height="688"></canvas>
+    <div id="toast" role="status"></div>
+
+    <div id="overlay" class="overlay">
+      <div class="card">
+        <div class="eyebrow" id="ov-eyebrow">THE OBSERVATORY SANK. ITS RINGS STILL TURN.</div>
+        <h2 id="ov-title">The Sunken Astrolabe</h2>
+        <p id="ov-body">Every fourteen steps the brass rings rotate: some portcullises rise, others fall. Collect the three keys in each chamber, dodge the jelly sentries (+8s if they sting), and escape through the lit arch. Your map fills in as you explore.</p>
+        <div id="ov-extra"></div>
+        <div class="difficulty" id="difficulty" role="group" aria-label="Difficulty">
+          <button type="button" data-diff="calm">Calm<small>1 sentry · wide lantern</small></button>
+          <button type="button" data-diff="standard" class="chosen">Standard<small>2 sentries · true dark</small></button>
+          <button type="button" data-diff="tempest">Tempest<small>3 swift sentries</small></button>
+        </div>
+        <button id="btn-start" type="button" class="primary">Dive in</button>
+        <p class="fineprint">Keyboard, mouse and touch · sound synthesized live · best times kept on this device</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
